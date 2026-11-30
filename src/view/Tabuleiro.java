@@ -203,7 +203,17 @@ public class Tabuleiro extends JFrame {
                     tabuleiroMatriz.add(numero);
 
                 } else {
-                    JButton posicao = new JButton();
+                    JButton posicao = new JButton() {
+                        @Override
+                        protected void paintComponent(Graphics g) {
+                            super.paintComponent(g);
+                            if (isEnabled() && getModel().isRollover()) {
+                                g.setColor(new Color(0, 0, 0, 70));
+                                g.fillRect(0, 0, getWidth(), getHeight());
+                            }
+                        }
+                    };
+                    posicao.setRolloverEnabled(true);
                     posicao.setContentAreaFilled(false);
                     posicao.setOpaque(false);
                     posicao.setFocusPainted(false);
