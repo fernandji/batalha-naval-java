@@ -4,12 +4,14 @@ import model.Embarcacao;
 import model.Jogo;
 import util.FontProvider;
 import util.ImageProvider;
+import util.Som;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+
 import java.awt.geom.Area;
 import util.BotaoImagem;
 
@@ -23,6 +25,7 @@ public class Tabuleiro extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setTitle("Batalha Naval");
         setIconImage(ImageProvider.carregar("icone.png"));
+        Som.tocarMusica("som-mar.wav");
         setLayout(new BorderLayout());
         setSize(800, 600);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
@@ -229,10 +232,12 @@ public class Tabuleiro extends JFrame {
 
                         if (tiro == -1) {
                             tiroNaAgua[linhaMatriz][colunaMatriz] = true;
+                            Som.tocarEfeito("acerto-agua.wav");
                             mensagemTiro.setText("Você acertou a água no " + letras.get(colunaMatriz + 1) + (linhaMatriz + 1) +
                                     "!");
                         } else {
                             atingido[linhaMatriz][colunaMatriz] = true;
+                            Som.tocarEfeito("acerto-embarcacao.wav");
                             Embarcacao embarcacao = jogo.qualBarcoAcertou(linhaMatriz, colunaMatriz);
                             if (jogo.registrarAcerto(embarcacao)) {
                                 mensagemTiro.setText("Você acertou e afundou o " + embarcacao.getNome() + " no " + letras.get(colunaMatriz + 1) + (linhaMatriz + 1) +

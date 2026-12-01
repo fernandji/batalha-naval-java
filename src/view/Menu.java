@@ -4,6 +4,7 @@ import model.Jogo;
 import util.FontProvider;
 import util.ImageProvider;
 import util.BotaoImagem;
+import util.Som;
 import javax.swing.*;
 import java.awt.*;
 
@@ -24,6 +25,7 @@ public class Menu extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setTitle("Batalha Naval");
         setIconImage(ImageProvider.carregar("icone.png"));
+        Som.tocarMusica("musica-lobby.wav");
         setLayout(new BorderLayout(5, 5));
         setSize(800, 600);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
