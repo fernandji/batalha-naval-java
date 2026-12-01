@@ -26,6 +26,7 @@ public class Menu extends JFrame {
         setTitle("Batalha Naval");
         setIconImage(ImageProvider.carregar("icone.png"));
         Som.tocarMusica("musica-lobby.wav");
+        Som.carregarEfeitos("acerto-agua.wav", "acerto-embarcacao.wav");
         setLayout(new BorderLayout(5, 5));
         setSize(800, 600);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
@@ -127,6 +128,7 @@ public class Menu extends JFrame {
 
 
         add(conteudoCentral, BorderLayout.CENTER);
+        add(new ControleSom(), BorderLayout.SOUTH);
 
         btnFacil.addActionListener(e -> {
             Jogo jogo = new Jogo(6,30, true);

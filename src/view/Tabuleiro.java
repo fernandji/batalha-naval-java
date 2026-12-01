@@ -383,6 +383,7 @@ public class Tabuleiro extends JFrame {
 
         add(painelSuperior, BorderLayout.NORTH);
         add(painelCentral, BorderLayout.CENTER);
+        add(new ControleSom(), BorderLayout.SOUTH);
 
         tornarTransparente(getContentPane());
         linhaJogo.setOpaque(false);
