@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.awt.geom.Area;
+
 import util.BotaoImagem;
 
 public class Tabuleiro extends JFrame {
@@ -392,6 +393,42 @@ public class Tabuleiro extends JFrame {
         revalidate();
         repaint();
 
+        btnInfoEmbarcacoes.addActionListener(e -> {
+            Map<String, JLabel> tipos = new LinkedHashMap<>();
+
+            for (Embarcacao embarcacao : jogo.getEmbarcacoes()) {
+                if (tipos.containsKey(embarcacao.getNome())) continue;
+
+                String casaTxt = embarcacao.getTamanho() == 1 ? "casa" : "casas";
+                JLabel embarcacaoLbl =
+                        new JLabel(embarcacao.getNome() + " - " + embarcacao.getTamanho() + " " + casaTxt);
+                embarcacaoLbl.setFont(MICHROMA.deriveFont(18f));
+                embarcacaoLbl.setIconTextGap(15);
+
+                Image embarcacaoImg = ImageProvider.carregar(embarcacao.getArquivoImagem());
+                int larguraImagem = embarcacao.getTamanho() * 40;
+                embarcacaoLbl.setIcon(new ImageIcon(
+                        embarcacaoImg.getScaledInstance(larguraImagem, 40, Image.SCALE_SMOOTH)));
+
+                tipos.put(embarcacao.getNome(), embarcacaoLbl);
+            }
+
+            JPanel painel = new JPanel();
+            painel.setLayout(new BoxLayout(painel, BoxLayout.Y_AXIS));
+
+            for (JLabel lbl : tipos.values()) {
+                painel.add(lbl);
+                painel.add(Box.createVerticalStrut(8));
+            }
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    painel,
+                    "Informações das embarcações",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        });
+
         btnVoltar.addActionListener(e -> {
             Menu menu = new Menu();
             menu.setVisible(true);
@@ -402,6 +439,7 @@ public class Tabuleiro extends JFrame {
             montarJogo(jogo.reiniciar());
         });
     }
+
     private void tornarTransparente(Container container) {
         for (Component componente : container.getComponents()) {
             if (componente instanceof JPanel painel) {
