@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.awt.geom.Area;
+
 import util.BotaoImagem;
 
 public class Tabuleiro extends JFrame {
@@ -57,6 +58,7 @@ public class Tabuleiro extends JFrame {
         int n = jogo.getMatriz().length;
         boolean[][] atingido = new boolean[n][n];
         boolean[][] tiroNaAgua = new boolean[n][n];
+        boolean[] revelarTodos = {false};
         JPanel tabuleiroMatriz = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -85,14 +87,14 @@ public class Tabuleiro extends JFrame {
                 int colunas = jogo.getMatriz().length + 1;
 
                 for (Embarcacao embarcacao : jogo.getEmbarcacoes()) {
-                    if (embarcacao.getPartesAtingidas() == 0) continue;
+                    if (embarcacao.getPartesAtingidas() == 0 && !revelarTodos[0]) continue;
 
                     Area visivel = new Area();
                     for (int parte = 0; parte < embarcacao.getTamanho(); parte++) {
                         int linha = embarcacao.isHorizontal() ? embarcacao.getLinha() : embarcacao.getLinha() + parte;
                         int coluna = embarcacao.isHorizontal() ? embarcacao.getColuna() + parte : embarcacao.getColuna();
 
-                        if (atingido[linha][coluna]) {
+                        if (revelarTodos[0] || atingido[linha][coluna]) {
                             Component casaAtingida = getComponent((linha + 1) * colunas + (coluna + 1));
                             visivel.add(new Area(casaAtingida.getBounds()));
                         }
@@ -252,15 +254,21 @@ public class Tabuleiro extends JFrame {
                         jogo.registrarTiro();
                         totalTirosInt.setText(String.valueOf(jogo.getTotalTirosRestantes()));
                         posicao.setEnabled(false);
-                        tabuleiroMatriz.repaint();
+
                         resultado.setText(jogo.seGanhou());
+
                         if (jogo.seGanhou().equals("Você ganhou!") || jogo.seGanhou().equals("Você perdeu!")) {
+                            if (jogo.seGanhou().equals("Você perdeu!")) {
+                                revelarTodos[0] = true;
+                            }
                             for (Component c : tabuleiroMatriz.getComponents()) {
                                 if (c instanceof JButton) {
                                     c.setEnabled(false);
                                 }
                             }
                         }
+
+                        tabuleiroMatriz.repaint();
                     });
 
                     tabuleiroMatriz.add(posicao);
@@ -385,6 +393,42 @@ public class Tabuleiro extends JFrame {
         revalidate();
         repaint();
 
+        btnInfoEmbarcacoes.addActionListener(e -> {
+            Map<String, JLabel> tipos = new LinkedHashMap<>();
+
+            for (Embarcacao embarcacao : jogo.getEmbarcacoes()) {
+                if (tipos.containsKey(embarcacao.getNome())) continue;
+
+                String casaTxt = embarcacao.getTamanho() == 1 ? "casa" : "casas";
+                JLabel embarcacaoLbl =
+                        new JLabel(embarcacao.getNome() + " - " + embarcacao.getTamanho() + " " + casaTxt);
+                embarcacaoLbl.setFont(MICHROMA.deriveFont(18f));
+                embarcacaoLbl.setIconTextGap(15);
+
+                Image embarcacaoImg = ImageProvider.carregar(embarcacao.getArquivoImagem());
+                int larguraImagem = embarcacao.getTamanho() * 40;
+                embarcacaoLbl.setIcon(new ImageIcon(
+                        embarcacaoImg.getScaledInstance(larguraImagem, 40, Image.SCALE_SMOOTH)));
+
+                tipos.put(embarcacao.getNome(), embarcacaoLbl);
+            }
+
+            JPanel painel = new JPanel();
+            painel.setLayout(new BoxLayout(painel, BoxLayout.Y_AXIS));
+
+            for (JLabel lbl : tipos.values()) {
+                painel.add(lbl);
+                painel.add(Box.createVerticalStrut(8));
+            }
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    painel,
+                    "Informações das embarcações",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        });
+
         btnVoltar.addActionListener(e -> {
             Menu menu = new Menu();
             menu.setVisible(true);
@@ -395,6 +439,7 @@ public class Tabuleiro extends JFrame {
             montarJogo(jogo.reiniciar());
         });
     }
+
     private void tornarTransparente(Container container) {
         for (Component componente : container.getComponents()) {
             if (componente instanceof JPanel painel) {
