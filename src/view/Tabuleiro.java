@@ -57,6 +57,7 @@ public class Tabuleiro extends JFrame {
         int n = jogo.getMatriz().length;
         boolean[][] atingido = new boolean[n][n];
         boolean[][] tiroNaAgua = new boolean[n][n];
+        boolean[] revelarTodos = {false};
         JPanel tabuleiroMatriz = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -85,14 +86,14 @@ public class Tabuleiro extends JFrame {
                 int colunas = jogo.getMatriz().length + 1;
 
                 for (Embarcacao embarcacao : jogo.getEmbarcacoes()) {
-                    if (embarcacao.getPartesAtingidas() == 0) continue;
+                    if (embarcacao.getPartesAtingidas() == 0 && !revelarTodos[0]) continue;
 
                     Area visivel = new Area();
                     for (int parte = 0; parte < embarcacao.getTamanho(); parte++) {
                         int linha = embarcacao.isHorizontal() ? embarcacao.getLinha() : embarcacao.getLinha() + parte;
                         int coluna = embarcacao.isHorizontal() ? embarcacao.getColuna() + parte : embarcacao.getColuna();
 
-                        if (atingido[linha][coluna]) {
+                        if (revelarTodos[0] || atingido[linha][coluna]) {
                             Component casaAtingida = getComponent((linha + 1) * colunas + (coluna + 1));
                             visivel.add(new Area(casaAtingida.getBounds()));
                         }
@@ -252,15 +253,21 @@ public class Tabuleiro extends JFrame {
                         jogo.registrarTiro();
                         totalTirosInt.setText(String.valueOf(jogo.getTotalTirosRestantes()));
                         posicao.setEnabled(false);
-                        tabuleiroMatriz.repaint();
+
                         resultado.setText(jogo.seGanhou());
+
                         if (jogo.seGanhou().equals("Você ganhou!") || jogo.seGanhou().equals("Você perdeu!")) {
+                            if (jogo.seGanhou().equals("Você perdeu!")) {
+                                revelarTodos[0] = true;
+                            }
                             for (Component c : tabuleiroMatriz.getComponents()) {
                                 if (c instanceof JButton) {
                                     c.setEnabled(false);
                                 }
                             }
                         }
+
+                        tabuleiroMatriz.repaint();
                     });
 
                     tabuleiroMatriz.add(posicao);
