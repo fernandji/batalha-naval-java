@@ -3,6 +3,7 @@ package view;
 import model.Jogo;
 import util.FontProvider;
 import util.ImageProvider;
+import util.BotaoImagem;
 import javax.swing.*;
 import java.awt.*;
 
@@ -14,8 +15,8 @@ public class Menu extends JFrame {
     JLabel apresentacaolbl = new JLabel("Seja bem-vindo ao clássico jogo de Tabuleiro!");
     JLabel apresentacaolbl2 = new JLabel("Nível Fácil - Tabuleiro 6x6 | Nível Difícil - Tabuleiro 8x8");
     JLabel dificuldadelbl = new JLabel("Selecione a dificuldade:");
-    JButton btnFacil = new JButton("Fácil");
-    JButton btnDificil = new JButton("Difícil");
+    JButton btnFacil = new BotaoImagem("Fácil", "botaofacil.png");
+    JButton btnDificil = new BotaoImagem("Difícil", "botaodificil.png");
     JPanel conteudoCentral = new JPanel();
     JPanel botoesPanel = new JPanel();
 
@@ -70,11 +71,16 @@ public class Menu extends JFrame {
         btnFacil.setFont(MICHROMA.deriveFont(22f));
         btnFacil.setFocusPainted(false);
         btnFacil.setPreferredSize(new Dimension(180, 50));
+        btnFacil.setForeground(new Color(255, 255, 255));
+
+
 
         btnDificil.setBackground(new Color(255, 255, 255));
         btnDificil.setFont(MICHROMA.deriveFont(22f));
         btnDificil.setFocusPainted(false);
         btnDificil.setPreferredSize(new Dimension(180, 50));
+        btnDificil.setForeground(new Color(255, 255, 255));
+
 
         botoesPanel.add(btnFacil);
         botoesPanel.add(btnDificil);

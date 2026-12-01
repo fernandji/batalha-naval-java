@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.awt.geom.Area;
+import util.BotaoImagem;
 
 public class Tabuleiro extends JFrame {
 
@@ -354,11 +355,11 @@ public class Tabuleiro extends JFrame {
 
         JPanel botoesDireita = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
-        JButton btnReiniciar = new JButton("Reiniciar");
+        JButton btnReiniciar = new BotaoImagem("Reiniciar");
         btnReiniciar.setFont(MICHROMA.deriveFont(20f));
         btnReiniciar.setFocusPainted(false);
 
-        JButton btnVoltar = new JButton("Voltar");
+        JButton btnVoltar = new BotaoImagem("Voltar");
         btnVoltar.setFont(MICHROMA.deriveFont(20f));
         btnVoltar.setFocusPainted(false);
 
@@ -366,7 +367,7 @@ public class Tabuleiro extends JFrame {
         botoesDireita.add(btnVoltar);
 
         JPanel botaoEsquerda = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton btnInfoEmbarcacoes = new JButton("Informações");
+        JButton btnInfoEmbarcacoes = new BotaoImagem("Informações");
         btnInfoEmbarcacoes.setFont(MICHROMA.deriveFont(20f));
         btnInfoEmbarcacoes.setFocusPainted(false);
         botaoEsquerda.add(btnInfoEmbarcacoes);
